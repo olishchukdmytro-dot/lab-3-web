@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OLISHCHUKMODA — Твій стиль</title>
+  <link rel="stylesheet" href="w.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">OLISHCHUK<span>MODA</span></div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Головна</a></li>
+      <li><a href="#news">Новини</a></li>
+      <li><a href="#catalog">Наявність товару</a></li>
+      <li><a href="#stats">Аналітика</a></li>
+      <li><a href="#gallery">Обирай стиль</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Пошук..." oninput="applyFilters()"/>
+        <i class="fas fa-search"></i>
+      </div>
+      <button class="btn-auth" onclick="openModal('authModal')">
+        <i class="fas fa-user"></i> Увійти
+      </button>
+      <button class="btn-cart" onclick="toggleCart()" title="Кошик">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+
+    <button class="burger" id="burger" onclick="toggleBurger()">
+      <i class="fas fa-bars"></i>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="closeBurger()">Головна</a>
+    <a href="#news" onclick="closeBurger()">Новини</a>
+    <a href="#catalog" onclick="closeBurger()">Наявність товару</a>
+    <a href="#stats" onclick="closeBurger()">Аналітика</a>
+    <a href="#gallery" onclick="closeBurger()">Обирай стиль</a>
+  </div>
+
+  <section class="hero" id="home">
+    <div class="carousel" id="carousel">
+
+      <div class="slide active" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">
+        <div class="slide-content">
+          <p class="slide-tag">Нова колекція 2025</p>
+          <h1>Осінь/<br>Зима</h1>
+          <p>Стиль, що говорить за тебе</p>
+          <a href="#catalog" class="btn-primary">Переглянути</a>
+        </div>
+        <div class="slide-badge">-30%</div>
+      </div>
+
+      <div class="slide" style="background:linear-gradient(135deg,#2d0b00,#ff6b35)">
+        <div class="slide-content">
+          <p class="slide-tag">Гарячі пропозиції</p>
+          <h1>Street<br>Style</h1>
+          <p>Хіти сезону вже тут</p>
+          <a href="#catalog" class="btn-primary">До хітів</a>
+        </div>
+        <div class="slide-badge">-50%</div>
+      </div>
+
+      <div class="slide" style="background:linear-gradient(135deg,#0f3443,#34e89e)">
+        <div class="slide-content">
+          <p class="slide-tag">Ексклюзив</p>
+          <h1>Luxury<br>Line</h1>
+          <p>Преміум одяг для особливих</p>
+          <a href="#catalog" class="btn-primary">Дізнатись</a>
+        </div>
+        <div class="slide-badge">NEW</div>
+      </div>
+
+    </div>
+    <button class="carousel-btn prev" onclick="moveSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="carousel-btn next" onclick="moveSlide(1)"><i class="fas fa-chevron-right"></i></button>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </section>
+
+  <section class="section" id="news">
+    <div class="container">
+      <h2 class="section-title">Новини <span>від нас</span></h2>
+      <div class="news-layout">
+        <div class="news-list" id="newsList"></div>
+        <div class="news-detail" id="newsDetail">
+          <p class="news-placeholder">← Оберіть новину, щоб читати</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="catalog">
+    <div class="container">
+      <h2 class="section-title">Каталог <span>товарів</span></h2>
+
+      <div class="filters-bar">
+        <div class="filter-tags" id="filterTags"></div>
+        <div class="sort-controls">
+          <select id="sortSelect" onchange="applyFilters()">
+            <option value="">Сортування</option>
+            <option value="name">За назвою (А→Я)</option>
+            <option value="price-asc">Ціна ↑</option>
+            <option value="price-desc">Ціна ↓</option>
+          </select>
+          <div class="price-range">
+            <input type="number" id="minPrice" placeholder="Від ₴" min="0" oninput="applyFilters()"/>
+            <span>—</span>
+            <input type="number" id="maxPrice" placeholder="До ₴"  min="0" oninput="applyFilters()"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+
+      <div class="load-more-wrap">
+        <button class="btn-more" id="loadMoreBtn" onclick="loadMore()">
+          <i class="fas fa-plus"></i> Більше товарів
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stats">
+    <div class="container">
+      <h2 class="section-title">Аналітика <span>популярності</span></h2>
+      <p style="color: var(--muted); margin-bottom: 20px;">Графік автоматично оновлюється при використанні фільтрів у каталозі.</p>
+      
+      <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;">
+        <button class="btn-outline chart-btn active" onclick="setChartType('pie', this)">Кругова діаграма</button>
+        <button class="btn-outline chart-btn" onclick="setChartType('bar', this)">Гістограма</button>
+        <button class="btn-outline chart-btn" onclick="setChartType('line', this)">Графік</button>
+      </div>
+      
+      <div style="background: var(--card); padding: 20px; border-radius: var(--radius); height: 400px; border: 1px solid var(--border);">
+        <canvas id="myChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="gallery">
+    <div class="container">
+      <h2 class="section-title">Галерея <span>образів</span></h2>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">OLISHCHUK<span>MODA</span></div>
+      <p>© 2025 OLISHCHUKMODA. Усі права захищені.</p>
+      <div class="footer-socials">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+        <a href="#"><i class="fab fa-telegram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3><i class="fas fa-shopping-bag"></i> Кошик</h3>
+      <button onclick="toggleCart()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Кошик порожній 🛒</p>
+    </div>
+    <div class="cart-footer">
+      <strong>Разом: <span id="cartTotal">0</span> ₴</strong>
+      <button class="btn-primary" onclick="checkout()">Відправити замовлення</button>
+    </div>
+  </div>
+
+  <div class="subscribe-bar" id="subscribeBar">
+    <p>🔔 Підписуйтесь на наші новини — будьте першими!</p>
+    <div class="subscribe-btns">
+      <button class="btn-primary" onclick="acceptSubscribe()">Підписатись</button>
+      <button class="btn-outline"  onclick="denySubscribe()">Ні, дякую</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">✅ Дякуємо за підписку!</div>
+
+  <div class="modal-overlay" id="adModal">
+    <div class="modal ad-modal">
+      <div class="ad-timer" id="adTimer">Закрити через <span id="adCountdown">5</span> с</div>
+      <button class="modal-close disabled" id="adClose" onclick="closeModal('adModal')" disabled>✕</button>
+      <div class="ad-content">
+        <p class="ad-tag">🔥 Тільки сьогодні</p>
+        <h2>Знижка -40%</h2>
+        <p>На весь верхній одяг при введенні промокоду</p>
+        <div class="promo-code">OLISH40</div>
+        <button class="btn-primary" onclick="closeModal('adModal')">Скористатись</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="authModal" onclick="overlayClick(event,'authModal')">
+    <div class="modal auth-modal">
+      <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin"    onclick="switchTab('login')">Вхід</button>
+        <button class="auth-tab"        id="tabRegister" onclick="switchTab('register')">Реєстрація</button>
+      </div>
+      <div id="loginForm">
+        <input type="email"    placeholder="Email"  class="input-field"/>
+        <input type="password" placeholder="Пароль" class="input-field"/>
+        <button class="btn-primary full-w" onclick="closeModal('authModal')">Увійти</button>
+      </div>
+      <div id="registerForm" style="display:none">
+        <input type="text"     placeholder="Ім'я"   class="input-field"/>
+        <input type="email"    placeholder="Email"  class="input-field"/>
+        <input type="password" placeholder="Пароль" class="input-field"/>
+        <button class="btn-primary full-w" onclick="closeModal('authModal')">Зареєструватись</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="floating-ad" id="floatingAd">
+    <button class="floating-ad-close" onclick="closeFloatingAd()">✕</button>
+    <p>🏷 Промокод <strong>SAVE20</strong><br>— −20% на все!</p>
+  </div>
+
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="t.js"></script>
+</body>
+</html>
